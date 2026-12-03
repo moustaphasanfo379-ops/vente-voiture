@@ -1,0 +1,146 @@
+:root {
+    --bleu: #1d4ed8;
+    --bleu-fonce: #1e3a8a;
+    --fond: #f1f5f9;
+    --texte: #1e293b;
+    --carte: #ffffff;
+    --gris: #64748b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    line-height: 1.5;
+}
+
+/* En-tête */
+.entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px 5%;
+    background: var(--bleu-fonce);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+.logo { color: #fff; font-size: 1.4rem; font-weight: bold; text-decoration: none; }
+.entete nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-left: 20px;
+    padding-bottom: 4px;
+}
+.entete nav a:hover, .entete nav a.actif { color: #fff; border-bottom: 2px solid #fff; }
+
+/* Bannière */
+.hero {
+    text-align: center;
+    padding: 80px 5%;
+    color: #fff;
+    background: linear-gradient(135deg, var(--bleu), var(--bleu-fonce));
+}
+.hero h1 { font-size: 2.2rem; margin-bottom: 12px; }
+.hero p { margin-bottom: 24px; color: #dbeafe; }
+
+/* Boutons */
+.bouton {
+    display: inline-block;
+    background: var(--bleu);
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background .2s, transform .2s;
+}
+.bouton:hover { background: var(--bleu-fonce); transform: translateY(-2px); }
+.hero .bouton { background: #fff; color: var(--bleu-fonce); font-weight: bold; }
+
+/* Sections */
+.section { padding: 50px 5%; max-width: 1200px; margin: 0 auto; }
+.section h2 { margin-bottom: 24px; color: var(--bleu-fonce); }
+
+/* Grille de voitures */
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+}
+.carte {
+    background: var(--carte);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+    transition: transform .2s;
+}
+.carte:hover { transform: translateY(-4px); }
+.carte svg { display: block; width: 100%; height: auto; }
+.carte-corps { padding: 16px; }
+.carte-corps h3 { margin-bottom: 4px; }
+.carte-infos { color: var(--gris); font-size: .9rem; margin-bottom: 10px; }
+.prix { font-size: 1.2rem; font-weight: bold; color: var(--bleu); margin-bottom: 12px; }
+.carte .bouton { width: 100%; text-align: center; }
+
+/* Filtres */
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 24px;
+}
+.filtres label { font-weight: 600; margin-right: 6px; }
+.filtres select { padding: 8px 12px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 1rem; }
+.compteur { color: var(--gris); margin-left: auto; }
+
+/* Formulaire */
+.contact form {
+    background: var(--carte);
+    padding: 24px;
+    border-radius: 14px;
+    max-width: 560px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
+}
+.contact label { display: block; margin: 12px 0 4px; font-weight: 600; }
+.contact input, .contact textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+}
+.contact .bouton { margin-top: 16px; }
+.retour { margin-top: 12px; font-weight: 600; }
+.retour.ok { color: #15803d; }
+.retour.erreur { color: #b91c1c; }
+
+/* Message flottant */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #15803d;
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+    z-index: 50;
+}
+
+/* Pied de page */
+.pied { text-align: center; padding: 24px; background: var(--bleu-fonce); color: #cbd5e1; margin-top: 40px; }
+
+@media (max-width: 600px) {
+    .hero h1 { font-size: 1.6rem; }
+    .entete nav a { margin-left: 12px; }
+    .compteur { margin-left: 0; }
+}

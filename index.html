@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoAbidjan - Vente de voitures</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="entete">
+        <a class="logo" href="index.html">🚗 AutoAbidjan</a>
+        <nav>
+            <a href="index.html" class="actif">Accueil</a>
+            <a href="voitures.html">Catalogue</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Trouvez la voiture qui vous ressemble</h1>
+            <p>Véhicules contrôlés, garantis et livrés à Abidjan. Paiement facilité.</p>
+            <a class="bouton" href="voitures.html">Voir le catalogue</a>
+        </section>
+
+        <section class="section">
+            <h2>Nos vedettes</h2>
+            <div id="vedettes" class="grille" data-limite="3"></div>
+        </section>
+
+        <section id="contact" class="section contact">
+            <h2>Contactez-nous</h2>
+            <form id="formulaire-contact" novalidate>
+                <label for="nom">Nom complet</label>
+                <input type="text" id="nom" placeholder="Ex : Koné Aminata" required>
+
+                <label for="telephone">Téléphone</label>
+                <input type="tel" id="telephone" placeholder="Ex : 07 08 09 10 11" required>
+
+                <label for="message">Votre message</label>
+                <textarea id="message" rows="4" placeholder="Je suis intéressé par la Toyota Corolla Cross..." required></textarea>
+
+                <button type="submit" class="bouton">Envoyer</button>
+                <p id="retour" class="retour" role="status"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="pied">
+        <p>© 2026 AutoAbidjan - Cocody, Abidjan - Tél : 07 00 00 00 00</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
