@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Vérifier le HTML
+        run: npx --yes htmlhint index.html voitures.html
+      - name: Vérifier la syntaxe JavaScript
+        run: node --check script.js
+
+  test:
+    needs: lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier la présence des fichiers du site
+        run: |
+          for f in index.html voitures.html style.css script.js Dockerfile; do
+            if [ ! -f "$f" ]; then
+              echo "Fichier manquant : $f"
+              exit 1
+            fi
+          done
+          echo "Tous les fichiers sont présents"
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire l'image Docker
+        run: docker build -t vente-voitures:${{ github.sha }} .
+      - name: Lancer le conteneur
+        run: docker run -d --name site -p 8080:80 vente-voitures:${{ github.sha }}
+      - name: Tester le site
+        run: |
+          sleep 3
+          curl -f http://localhost:8080/ | grep -q "AutoAbidjan"
+          curl -f http://localhost:8080/voitures.html > /dev/null
+          echo "Le site répond correctement"
