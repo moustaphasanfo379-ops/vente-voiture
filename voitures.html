@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue - AutoAbidjan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="entete">
+        <a class="logo" href="index.html">🚗 AutoAbidjan</a>
+        <nav>
+            <a href="index.html">Accueil</a>
+            <a href="voitures.html" class="actif">Catalogue</a>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section">
+            <h2>Notre catalogue</h2>
+
+            <div class="filtres">
+                <div>
+                    <label for="filtre-marque">Marque</label>
+                    <select id="filtre-marque">
+                        <option value="toutes">Toutes</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="tri">Trier par</label>
+                    <select id="tri">
+                        <option value="defaut">Par défaut</option>
+                        <option value="prix-asc">Prix croissant</option>
+                        <option value="prix-desc">Prix décroissant</option>
+                    </select>
+                </div>
+                <p id="compteur" class="compteur"></p>
+            </div>
+
+            <div id="catalogue" class="grille"></div>
+        </section>
+    </main>
+
+    <footer class="pied">
+        <p>© 2026 AutoAbidjan - Cocody, Abidjan - Tél : 07 00 00 00 00</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
